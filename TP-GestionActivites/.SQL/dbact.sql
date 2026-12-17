@@ -1,8 +1,4 @@
--- =============================================================
--- Script SQL de préparation (donné dans l'énoncé du TP)
--- =============================================================
-
--- Création de la base de données (à exécuter sous postgres)
+-- Création de la base de données
 CREATE DATABASE dbact;
 
 -- Se connecter à dbact, puis exécuter :
@@ -15,7 +11,7 @@ CREATE TABLE act.activite (
     datefin DATE NOT NULL
 );
 
--- Jeu de données d'essai
+-- données pour essayer
 INSERT INTO act.activite (nomcat, datedeb, datefin) VALUES
 ('Développement Logiciel', '2026-01-10', '2026-03-15'),
 ('Administration Réseau', '2026-02-01', '2026-04-30'),
