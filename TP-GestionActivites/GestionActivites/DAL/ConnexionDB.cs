@@ -8,7 +8,7 @@ namespace GestionActivites.DAL
         // chaine de connexion (modifier le mot de passe selon votre PostgreSQL)
         private string constr = "host=localhost;port=5432;" +
                                 "username=postgres;password=dai2027;" +
-                                "database=dbclub";
+                                "database=dbact";
 
         // Retourne une connexion ouverte vers la base dbact
         public NpgsqlConnection GetConnection()
