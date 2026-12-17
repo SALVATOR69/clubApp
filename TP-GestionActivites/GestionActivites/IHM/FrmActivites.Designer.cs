@@ -190,7 +190,7 @@ namespace GestionActivites.IHM
             btnNouveau.Name = "btnNouveau";
             btnNouveau.Size = new Size(149, 47);
             btnNouveau.TabIndex = 3;
-            btnNouveau.Text = "Vider";
+            btnNouveau.Text = "Nouveau";
             btnNouveau.Click += btnNouveau_Click;
             // 
             // btnAjouter
