@@ -43,46 +43,53 @@ namespace GestionActivites.IHM
             ((System.ComponentModel.ISupportInitialize)dgvActivites).BeginInit();
             grpSaisie.SuspendLayout();
             SuspendLayout();
-            //
+            // 
             // lblTitre
-            //
+            // 
             lblTitre.AutoSize = true;
             lblTitre.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblTitre.Location = new Point(12, 9);
+            lblTitre.Location = new Point(14, 12);
             lblTitre.Name = "lblTitre";
+            lblTitre.Size = new Size(248, 32);
+            lblTitre.TabIndex = 0;
             lblTitre.Text = "Gestion des activités";
-            //
+            // 
             // lblRecherche
-            //
+            // 
             lblRecherche.AutoSize = true;
-            lblRecherche.Location = new Point(12, 52);
+            lblRecherche.Location = new Point(14, 69);
             lblRecherche.Name = "lblRecherche";
+            lblRecherche.Size = new Size(177, 20);
+            lblRecherche.TabIndex = 1;
             lblRecherche.Text = "Recherche par catégorie :";
-            //
+            // 
             // txtRecherche
-            //
-            txtRecherche.Location = new Point(170, 49);
+            // 
+            txtRecherche.Location = new Point(194, 65);
+            txtRecherche.Margin = new Padding(3, 4, 3, 4);
             txtRecherche.Name = "txtRecherche";
-            txtRecherche.Size = new Size(300, 23);
+            txtRecherche.Size = new Size(342, 27);
             txtRecherche.TabIndex = 0;
             txtRecherche.TextChanged += txtRecherche_TextChanged;
-            //
-            // dgvActivites (Zone 1 : liste en lecture seule)
-            //
+            // 
+            // dgvActivites
+            // 
             dgvActivites.AllowUserToAddRows = false;
             dgvActivites.AllowUserToDeleteRows = false;
-            dgvActivites.ReadOnly = true;
-            dgvActivites.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvActivites.MultiSelect = false;
             dgvActivites.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvActivites.Location = new Point(12, 85);
+            dgvActivites.Location = new Point(14, 113);
+            dgvActivites.Margin = new Padding(3, 4, 3, 4);
+            dgvActivites.MultiSelect = false;
             dgvActivites.Name = "dgvActivites";
-            dgvActivites.Size = new Size(520, 360);
+            dgvActivites.ReadOnly = true;
+            dgvActivites.RowHeadersWidth = 51;
+            dgvActivites.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvActivites.Size = new Size(594, 480);
             dgvActivites.TabIndex = 1;
             dgvActivites.CellClick += dgvActivites_CellClick;
-            //
-            // grpSaisie (Zone 2 : ajout et modification)
-            //
+            // 
+            // grpSaisie
+            // 
             grpSaisie.Controls.Add(lblId);
             grpSaisie.Controls.Add(txtId);
             grpSaisie.Controls.Add(lblNomCat);
@@ -95,118 +102,138 @@ namespace GestionActivites.IHM
             grpSaisie.Controls.Add(btnAjouter);
             grpSaisie.Controls.Add(btnModifier);
             grpSaisie.Controls.Add(btnSupprimer);
-            grpSaisie.Location = new Point(545, 80);
+            grpSaisie.Location = new Point(623, 107);
+            grpSaisie.Margin = new Padding(3, 4, 3, 4);
             grpSaisie.Name = "grpSaisie";
-            grpSaisie.Size = new Size(300, 365);
+            grpSaisie.Padding = new Padding(3, 4, 3, 4);
+            grpSaisie.Size = new Size(343, 487);
             grpSaisie.TabIndex = 2;
             grpSaisie.TabStop = false;
             grpSaisie.Text = "Activité";
-            //
+            // 
             // lblId
-            //
+            // 
             lblId.AutoSize = true;
-            lblId.Location = new Point(15, 30);
+            lblId.Location = new Point(17, 40);
             lblId.Name = "lblId";
+            lblId.Size = new Size(31, 20);
+            lblId.TabIndex = 0;
             lblId.Text = "ID :";
-            //
-            // txtId (lecture seule)
-            //
-            txtId.Location = new Point(110, 27);
+            // 
+            // txtId
+            // 
+            txtId.Location = new Point(126, 36);
+            txtId.Margin = new Padding(3, 4, 3, 4);
             txtId.Name = "txtId";
             txtId.ReadOnly = true;
-            txtId.Size = new Size(80, 23);
+            txtId.Size = new Size(91, 27);
+            txtId.TabIndex = 1;
             txtId.TabStop = false;
-            //
+            // 
             // lblNomCat
-            //
+            // 
             lblNomCat.AutoSize = true;
-            lblNomCat.Location = new Point(15, 70);
+            lblNomCat.Location = new Point(17, 93);
             lblNomCat.Name = "lblNomCat";
+            lblNomCat.Size = new Size(81, 20);
+            lblNomCat.TabIndex = 2;
             lblNomCat.Text = "Catégorie :";
-            //
+            // 
             // txtNomCat
-            //
-            txtNomCat.Location = new Point(110, 67);
+            // 
+            txtNomCat.Location = new Point(126, 89);
+            txtNomCat.Margin = new Padding(3, 4, 3, 4);
             txtNomCat.Name = "txtNomCat";
-            txtNomCat.Size = new Size(175, 23);
+            txtNomCat.Size = new Size(199, 27);
             txtNomCat.TabIndex = 0;
-            //
+            // 
             // lblDateDeb
-            //
+            // 
             lblDateDeb.AutoSize = true;
-            lblDateDeb.Location = new Point(15, 110);
+            lblDateDeb.Location = new Point(17, 147);
             lblDateDeb.Name = "lblDateDeb";
+            lblDateDeb.Size = new Size(91, 20);
+            lblDateDeb.TabIndex = 3;
             lblDateDeb.Text = "Date début :";
-            //
+            // 
             // dtpDateDeb
-            //
+            // 
             dtpDateDeb.Format = DateTimePickerFormat.Short;
-            dtpDateDeb.Location = new Point(110, 107);
+            dtpDateDeb.Location = new Point(126, 143);
+            dtpDateDeb.Margin = new Padding(3, 4, 3, 4);
             dtpDateDeb.Name = "dtpDateDeb";
-            dtpDateDeb.Size = new Size(175, 23);
+            dtpDateDeb.Size = new Size(199, 27);
             dtpDateDeb.TabIndex = 1;
-            //
+            // 
             // lblDateFin
-            //
+            // 
             lblDateFin.AutoSize = true;
-            lblDateFin.Location = new Point(15, 150);
+            lblDateFin.Location = new Point(17, 200);
             lblDateFin.Name = "lblDateFin";
+            lblDateFin.Size = new Size(69, 20);
+            lblDateFin.TabIndex = 4;
             lblDateFin.Text = "Date fin :";
-            //
+            // 
             // dtpDateFin
-            //
+            // 
             dtpDateFin.Format = DateTimePickerFormat.Short;
-            dtpDateFin.Location = new Point(110, 147);
+            dtpDateFin.Location = new Point(126, 196);
+            dtpDateFin.Margin = new Padding(3, 4, 3, 4);
             dtpDateFin.Name = "dtpDateFin";
-            dtpDateFin.Size = new Size(175, 23);
+            dtpDateFin.Size = new Size(199, 27);
             dtpDateFin.TabIndex = 2;
-            //
+            // 
             // btnNouveau
-            //
-            btnNouveau.Location = new Point(15, 200);
+            // 
+            btnNouveau.Location = new Point(17, 267);
+            btnNouveau.Margin = new Padding(3, 4, 3, 4);
             btnNouveau.Name = "btnNouveau";
-            btnNouveau.Size = new Size(130, 35);
+            btnNouveau.Size = new Size(149, 47);
             btnNouveau.TabIndex = 3;
-            btnNouveau.Text = "Nouveau";
+            btnNouveau.Text = "Vider";
             btnNouveau.Click += btnNouveau_Click;
-            //
+            // 
             // btnAjouter
-            //
-            btnAjouter.Location = new Point(155, 200);
+            // 
+            btnAjouter.Location = new Point(177, 267);
+            btnAjouter.Margin = new Padding(3, 4, 3, 4);
             btnAjouter.Name = "btnAjouter";
-            btnAjouter.Size = new Size(130, 35);
+            btnAjouter.Size = new Size(149, 47);
             btnAjouter.TabIndex = 4;
             btnAjouter.Text = "Ajouter";
             btnAjouter.Click += btnAjouter_Click;
-            //
+            // 
             // btnModifier
-            //
-            btnModifier.Location = new Point(15, 250);
+            // 
+            btnModifier.Location = new Point(17, 333);
+            btnModifier.Margin = new Padding(3, 4, 3, 4);
             btnModifier.Name = "btnModifier";
-            btnModifier.Size = new Size(130, 35);
+            btnModifier.Size = new Size(149, 47);
             btnModifier.TabIndex = 5;
             btnModifier.Text = "Modifier";
             btnModifier.Click += btnModifier_Click;
-            //
+            // 
             // btnSupprimer
-            //
-            btnSupprimer.Location = new Point(155, 250);
+            // 
+            btnSupprimer.Location = new Point(177, 333);
+            btnSupprimer.Margin = new Padding(3, 4, 3, 4);
             btnSupprimer.Name = "btnSupprimer";
-            btnSupprimer.Size = new Size(130, 35);
+            btnSupprimer.Size = new Size(149, 47);
             btnSupprimer.TabIndex = 6;
             btnSupprimer.Text = "Supprimer";
             btnSupprimer.Click += btnSupprimer_Click;
-            //
+            // 
             // FrmActivites
-            //
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(860, 460);
+            ClientSize = new Size(983, 613);
             Controls.Add(lblTitre);
             Controls.Add(lblRecherche);
             Controls.Add(txtRecherche);
             Controls.Add(dgvActivites);
             Controls.Add(grpSaisie);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "FrmActivites";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Gestion des activités";
