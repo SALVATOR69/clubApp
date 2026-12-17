@@ -3,7 +3,6 @@ using GestionActivites.Entities;
 
 namespace GestionActivites.DAL
 {
-    // Opérations CRUD (requêtes SQL paramétrées) sur la table act.activite
     public class ActiviteDAL
     {
         private NpgsqlConnection con;
@@ -14,7 +13,6 @@ namespace GestionActivites.DAL
             con = cnx.GetConnection();
         }
 
-        // Lecture d'une ligne du curseur et création d'un objet Activite
         private Activite LireActivite(NpgsqlDataReader dr)
         {
             int id = dr.GetInt32(0);
@@ -24,7 +22,6 @@ namespace GestionActivites.DAL
             return new Activite(id, nomcat, datedeb, datefin);
         }
 
-        // SELECT : retourne la liste complète des activités
         public List<Activite> GetAll()
         {
             List<Activite> liste = new List<Activite>();
@@ -35,7 +32,7 @@ namespace GestionActivites.DAL
             {
                 using (var dr = cmd.ExecuteReader())
                 {
-                    while (dr.Read())   // avancer sur l'enregistrement suivant
+                    while (dr.Read())   
                     {
                         liste.Add(LireActivite(dr));
                     }
@@ -44,7 +41,6 @@ namespace GestionActivites.DAL
             return liste;
         }
 
-        // SELECT avec filtre : activités dont le nom de catégorie contient le texte (Bonus)
         public List<Activite> Rechercher(string texte)
         {
             List<Activite> liste = new List<Activite>();
@@ -66,7 +62,6 @@ namespace GestionActivites.DAL
             return liste;
         }
 
-        // INSERT : ajoute une activité
         public bool Insert(Activite a)
         {
             string sql = @"insert into act.activite (nomcat, datedeb, datefin)
@@ -76,12 +71,11 @@ namespace GestionActivites.DAL
                 cmd.Parameters.AddWithValue("@nomcat", a.NomCat);
                 cmd.Parameters.AddWithValue("@datedeb", a.DateDeb);
                 cmd.Parameters.AddWithValue("@datefin", a.DateFin);
-                int n = cmd.ExecuteNonQuery();  // nombre de lignes touchées
+                int n = cmd.ExecuteNonQuery();  
                 return n > 0;
             }
         }
 
-        // UPDATE : modifie l'activité dont l'id est a.Id
         public bool Update(Activite a)
         {
             string sql = @"update act.activite
@@ -98,7 +92,6 @@ namespace GestionActivites.DAL
             }
         }
 
-        // DELETE : supprime l'activité dont l'identifiant est id
         public bool Delete(int id)
         {
             string sql = @"delete from act.activite where id=@id";

@@ -3,8 +3,7 @@ using GestionActivites.Entities;
 
 namespace GestionActivites.IHM
 {
-    // Formulaire principal : Liste + Ajout / Modification / Suppression
-    // L'IHM n'appelle JAMAIS ActiviteDAL directement : elle passe par ActiviteBLL
+
     public partial class FrmActivites : Form
     {
         private ActiviteBLL bll;
@@ -14,12 +13,11 @@ namespace GestionActivites.IHM
             InitializeComponent();
         }
 
-        // Zone 1 : affichage de toutes les activités dès le chargement
         private void FrmActivites_Load(object sender, EventArgs e)
         {
             try
             {
-                bll = new ActiviteBLL();   // ouvre la connexion vers dbact
+                bll = new ActiviteBLL();   
                 ChargerGrille(bll.ObtenirTous());
             }
             catch (Exception ex)
@@ -29,13 +27,11 @@ namespace GestionActivites.IHM
             }
         }
 
-        // Affichage d'une liste dans la grille + mise en forme des colonnes
         private void ChargerGrille(List<Activite> liste)
         {
-            dgvActivites.DataSource = null;    // annuler le lien
-            dgvActivites.DataSource = liste;   // renouveler le lien
+            dgvActivites.DataSource = null;    
+            dgvActivites.DataSource = liste;  
 
-            // Mise en forme d'un DataGridView (code donné dans l'énoncé)
             if (dgvActivites.Columns["Id"] != null)
             {
                 dgvActivites.Columns["Id"].HeaderText = "ID";
@@ -58,7 +54,6 @@ namespace GestionActivites.IHM
             }
         }
 
-        // Rafraîchir la grille (en gardant la recherche en cours)
         private void Rafraichir()
         {
             if (txtRecherche.Text.Trim() == "")
@@ -67,7 +62,6 @@ namespace GestionActivites.IHM
                 ChargerGrille(bll.Rechercher(txtRecherche.Text));
         }
 
-        // Vider le formulaire de saisie
         private void Vider()
         {
             txtId.Clear();
@@ -77,7 +71,6 @@ namespace GestionActivites.IHM
             txtNomCat.Focus();
         }
 
-        // Vérifier que la connexion a été établie au chargement
         private bool ConnexionOk()
         {
             if (bll == null)
@@ -89,7 +82,6 @@ namespace GestionActivites.IHM
             return true;
         }
 
-        // Sélection : remplir le formulaire avec la ligne cliquée
         private void dgvActivites_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (dgvActivites.CurrentRow == null) return;
@@ -100,13 +92,11 @@ namespace GestionActivites.IHM
             dtpDateFin.Value = DateTime.Parse(dgvActivites.Rows[index].Cells[3].Value.ToString());
         }
 
-        // Bouton « Nouveau » : réinitialise les champs
         private void btnNouveau_Click(object sender, EventArgs e)
         {
             Vider();
         }
 
-        // Bouton « Ajouter »
         private void btnAjouter_Click(object sender, EventArgs e)
         {
             if (!ConnexionOk()) return;
@@ -129,7 +119,6 @@ namespace GestionActivites.IHM
             }
         }
 
-        // Bouton « Modifier »
         private void btnModifier_Click(object sender, EventArgs e)
         {
             if (!ConnexionOk()) return;
@@ -160,7 +149,6 @@ namespace GestionActivites.IHM
             }
         }
 
-        // Bouton « Supprimer » (avec confirmation Oui / Non)
         private void btnSupprimer_Click(object sender, EventArgs e)
         {
             if (!ConnexionOk()) return;
@@ -192,7 +180,6 @@ namespace GestionActivites.IHM
             }
         }
 
-        // Bonus 1 : recherche dynamique par nom de catégorie
         private void txtRecherche_TextChanged(object sender, EventArgs e)
         {
             if (bll == null) return;
